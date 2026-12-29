@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>온별의 옷장 보호자 안내 | 작품 보관과 기기 변경</title>
+<meta name="description" content="온별의 옷장에서 저장이 멈췄거나 앱이 안 열릴 때 살펴볼 것, 휴대폰을 바꿀 때 옷과 사진과 그림책을 옮기는 순서, 달빛공작소 문의처입니다.">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f7f6f2;
+  --ink: #1d2420;
+  --action: #1f5a4e;
+  --inset: #e5eee8;
+  --focus: #8a3d1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141816;
+    --ink: #e8ece9;
+    --action: #8fd1c0;
+    --inset: #20352e;
+    --focus: #f0a07c;
+  }
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.7 system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+main, footer {
+  width: min(59rem, calc(100% - clamp(32px, 7vw, 6rem)));
+  margin: 0 auto;
+}
+nav, footer, .links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(.6rem, 3vw, 1.5rem);
+}
+nav, footer { font-size: 1rem; padding-block: 1rem }
+footer { padding-bottom: 3rem }
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(48px, 2.4rem);
+  min-width: 44px;
+  max-width: 100%;
+  color: var(--action);
+  text-underline-offset: .25em;
+  text-decoration-thickness: .08em;
+}
+a:hover { text-decoration-thickness: .15em }
+/* 키보드로 이동할 때 여러 줄짜리 질문의 위아래가 잘리지 않게 한다. */
+a, summary { scroll-margin-block: 28vh }
+a:focus, summary:focus { outline: 3px solid var(--focus); outline-offset: 4px }
+a:active, summary:active { background-color: var(--inset) }
+.action {
+  background: var(--action);
+  color: var(--paper);
+  padding: .5rem .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.action:hover, .action:active { background: var(--ink); text-decoration: underline }
+header { padding-top: clamp(1rem, 7vh, 4rem) }
+h1, h2 {
+  margin: 0 0 1rem;
+  line-height: 1.25;
+  font-weight: 680;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.35rem, 1rem + 4.8vw, 4.25rem) }
+h1 span { display: block }
+h2 { font-size: clamp(1.35rem, 1rem + 1.5vw, 2rem) }
+p { margin: 0 0 1rem; text-wrap: pretty }
+header p { font-size: 1.125rem; max-width: 23em; line-height: 1.55 }
+section { margin: clamp(3rem, 7.5vw, 6rem) auto 0 }
+section:last-child { margin-bottom: 2rem }
+[id] { scroll-margin-top: 1.25rem }
+ol { padding-left: 1.5em; margin: 0 }
+li { margin-bottom: 1rem; padding-left: .2em }
+li::marker { font-weight: 700; font-variant-numeric: tabular-nums }
+figure { margin: 1.5rem 0; max-width: 100% }
+img { display: block; max-width: 100%; height: auto }
+/* 대화창의 둥근 모서리 뒤로 보이던 이전 화면은 가린다. */
+.how:not(#photo) img { border-radius: 4% / 6% }
+figcaption { margin-top: .875rem; font-size: 1rem }
+.note { background: var(--inset); padding: 1.15rem }
+.note p:last-child, .note li:last-child { margin-bottom: 0 }
+details { margin-top: .6rem }
+summary { min-height: 3.25rem; padding: .75rem 0; color: var(--action); font-weight: 650; cursor: pointer }
+summary:hover { text-decoration: underline; text-underline-offset: .25em }
+details[open] summary { color: var(--ink) }
+details .answer { padding-top: .25rem; margin-bottom: 1.75rem }
+.mail { font-weight: 700; word-break: break-all }
+@media (max-width: 51.99em) {
+  main, footer { max-width: 36rem }
+  header { padding-top: clamp(1rem, 5vh, 2.5rem) }
+  section { margin-top: 3.25rem }
+  nav { padding-bottom: 0 }
+}
+@media (max-width: 23em) {
+  main, footer { width: calc(100% - 32px) }
+  nav, .links { gap: .25rem .75rem }
+  .action { padding-inline: .65rem }
+  .note { padding: .65rem }
+  ol { padding-left: 1.2em }
+}
+@media (max-height: 26em) and (min-width: 26em) {
+  header { padding-top: 1rem }
+  h1 span { display: inline }
+  h1 { font-size: 2rem; margin-bottom: .75rem }
+  nav { padding-top: .5rem }
+}
+@media (min-width: 52em) {
+  header, .how {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  header { align-items: center }
+  header h1, header p:last-child { margin-bottom: 0 }
+  nav { padding-top: 1.75rem }
+  nav a:last-child { margin-left: auto }
+  figure { margin: 0 }
+  .how > .more { grid-column: 1 / -1; margin-top: 1.5rem }
+  .answers { max-width: 42rem }
+  #contact { background: var(--inset); padding: 2rem 2.75rem 1.5rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive { from { opacity: .88; transform: translateY(5px) } }
+  @keyframes read { from { opacity: .8; transform: translateY(-3px) } }
+  @keyframes example { from { opacity: .9; transform: translateY(9px) } }
+  header h1, header p, header .links, nav a { animation: arrive .32s ease-out backwards }
+  header .links { animation-delay: .05s }
+  nav a { animation-delay: .09s }
+  details[open] .answer { animation: read .18s ease-out }
+  .action { transition: background-color .18s ease, transform .12s ease }
+  .action:active { transform: translateY(2px) }
+  @supports (animation-timeline: view()) {
+    figure, .how h2, .answers h2, .note {
+      animation: example linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .action { outline: 2px solid LinkText; text-decoration: underline }
+  a:focus, summary:focus { outline-color: Highlight }
+}
+@media print {
+  :root { color-scheme: light; --paper: white; --ink: black; --action: black; --inset: white }
+  * { animation: none !important }
+  nav, header .links, footer, .back, a[href^="#"] { display: none }
+  body { font-size: 11pt; line-height: 1.55 }
+  main, .answers, header p { max-width: none }
+  main { width: 100%; margin: 0 }
+  header, .how { display: block; padding: 0 }
+  h1 { font-size: 23pt }
+  h1 span { display: inline }
+  h2 { font-size: 16pt }
+  h1, h2, p, li, details .answer { margin-bottom: .7em }
+  .note { padding: 0 }
+  section { margin-top: 1.3rem }
+  #contact { margin-top: 1.3rem; padding: 0 }
+  #open { break-before: page }
+  figure { display: flex; align-items: center; gap: 1.4rem; margin: .75rem 0 }
+  img { flex: none; max-width: min(19rem, 48%) }
+  figcaption { font-size: 10.5pt; margin: 0 }
+  h1, h2, summary { break-after: avoid }
+  #lost, #move, #photo, #open, #contact, details, figure, p, li { break-inside: avoid }
+  summary { min-height: 0; padding: .25rem 0 }
+  details::details-content { display: block; content-visibility: visible }
+  details > .answer { display: block }
+  .links a { display: block; min-height: auto }
+  .links a[href^="https:"]::after { content: " (" attr(href) ")"; font-size: 9pt }
+  .mail { color: black; min-height: 0 }
+}
+@page {
+  @bottom-center { content: counter(page) " / " counter(pages); font: 9pt system-ui, sans-serif }
+}
+</style>
+</head>
+<body>
+<main>
+  <header id="top">
+    <h1>온별의 옷장 <span>보호자 안내</span></h1>
+    <div>
+      <p>저장이 멈췄다면 <strong>앱을 닫거나 새로고침하지 마세요.</strong></p>
+      <div class="links">
+        <a tabindex="0" class="action" href="#save">백업 방법 보기</a>
+        <a tabindex="0" href="#open">앱이 안 열려요</a>
+      </div>
+    </div>
+  </header>
+  <nav aria-label="보호자 안내">
+    <a tabindex="0" href="#lost">사라진 옷</a>
+    <a tabindex="0" href="#move">기기 변경</a>
+    <a tabindex="0" href="#photo">사진 저장</a>
+    <a tabindex="0" href="#questions">질문 모음</a>
+    <a tabindex="0" href="#contact">문의</a>
+    <a tabindex="0" href="privacy.html">개인정보처리방침</a>
+  </nav>
+  <section id="save" class="how" aria-labelledby="save-title" tabindex="-1">
+    <div>
+      <h2 id="save-title">저장이 안 될 때</h2>
+      <p>화면에만 남은 그림은 앱을 닫으면 사라져요. 놀이 첫 화면에서 <strong>‘보호자’를 2초간 길게</strong> 누르고 어른 확인을 마쳐 주세요.</p>
+      <p>‘백업 내보내기’를 누르세요. 작업대 그림도 담을지 물으면 <strong>‘함께 담기’를</strong> 고르세요.</p>
+      <p class="note">저장할 곳을 고르고 파일이 생겼는지 확인해 주세요. 파일이 안 보이면 앱은 열어 두고 여유 공간이 있는 곳에 다시 저장해 보세요.</p>
+    </div>
+    <figure>
+      <img src="work.png" alt="" width="360" height="278" loading="lazy" decoding="async">
+      <figcaption>‘함께 담기’로 그리던 옷이나 배경을 남겨요. 저장하지 못한 사진은 빠질 수 있어요.</figcaption>
+    </figure>
+    <div class="more">
+      <details>
+        <summary>저장 결과를 확인할 수 없대요</summary>
+        <div class="answer">
+          <p>앱이 작품을 보호하려고 저장과 백업을 멈춘 상태예요. 다른 파일을 가져오거나 옷장을 지우지 마세요. 앱을 다시 열면 기기에 저장된 작품만 불러올 수 있어요.</p>
+          <p>화면에만 남은 작품이 걱정되면 먼저 화면에 적힌 문구를 알려 주세요.</p>
+          <a tabindex="0" href="#contact">문의하는 법</a>
+        </div>
+      </details>
+      <details>
+        <summary>백업 단추를 누를 수 없어요</summary>
+        <div class="answer">
+          <p>브라우저가 사이트 데이터를 오래 보관할지 물으면 먼저 허용할지 정해 주세요. 거절해도 백업 파일은 받을 수 있어요. 허용해도 옷장을 옮기려면 파일을 따로 받아야 해요.</p>
+          <p>사진이나 스티커를 저장하는 중이라면 잠시 기다려 주세요. ‘저장 내용을 확인할 수 없습니다’가 보이면 옷장을 그대로 두고 문의해 주세요.</p>
+          <p>파일을 만들지 못해도 그림을 먼저 지우지 마세요. 아이의 작품이 들어 있는 파일은 보내지 마세요.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="open" class="answers" aria-labelledby="open-title" tabindex="-1">
+    <h2 id="open-title">앱이 안 열릴 때</h2>
+    <p><strong>앱이나 앱 데이터를 지우지 마세요.</strong> 브라우저에서 놀았다면 사이트 데이터도 남겨 두세요. 기기에만 있던 작품이 사라질 수 있어요.</p>
+    <p>처음 열 때는 인터넷이 필요해요. 저장이 멈췄다는 안내가 없을 때 연결을 확인하고 ‘다시’가 보이면 눌러 보세요.</p>
+    <p>Chrome이나 Android System WebView를 업데이트하라는 안내가 뜨면 Play 스토어에서 확인하세요.</p>
+    <a tabindex="0" href="#contact">계속 열리지 않을 때 문의하기</a>
+  </section>
+  <section id="lost" class="how" aria-labelledby="lost-title" tabindex="-1">
+    <div>
+      <h2 id="lost-title">예전 옷이 안 보일 때</h2>
+      <p>처음 쓰던 기기에서 열었는지 확인해 주세요. 같은 기기에서도 앱과 인터넷 창의 옷장은 따로예요. 브라우저도 처음 쓰던 것으로 열어 보세요.</p>
+      <ol>
+        <li>‘백업 내보내기’로 <strong>지금 옷장</strong>을 먼저 저장하세요.</li>
+        <li>보호자 메뉴에 ‘열지 못한 옷장’이 보이면 열고 <strong>‘파일로 보관’</strong>을 누르세요. ‘다른 옷장’이 있으면 번호를 확인하면서 한 개씩 따로 보관하세요.</li>
+      </ol>
+      <p>‘먼저 옷장을 확인해 주세요’가 뜨면 ‘확인’을 누르고 보호자 메뉴에서 기다리세요. 확인이 끝나면 보관할 옷장이 더 있는지 보고, 원래 하려던 일을 다시 선택하세요.</p>
+      <p class="note"><strong>‘되살리기’를 마치면 지금 옷장이 바뀌어요.</strong> 열지 못한 다른 옷장도 함께 지워져요. ‘백업 가져오기’나 ‘모든 데이터 지우기’를 마칠 때도 그 원본은 사라져요. 보관한 파일이 나중에도 열리지 않을 수 있어요. 원본을 남겨야 한다면 확인창에서 ‘취소’를 누르세요.</p>
+    </div>
+    <figure>
+      <img src="unread.png" alt="" width="360" height="378" loading="lazy" decoding="async">
+      <figcaption>새 옷장으로 시작한 날을 확인하세요. 그림 속 날짜는 예시예요.</figcaption>
+    </figure>
+  </section>
+  <section id="move" class="how" aria-labelledby="move-title" tabindex="-1">
+    <div>
+      <h2 id="move-title">휴대폰을 바꿀 때</h2>
+      <p><strong>두 옷장은 합쳐지지 않아요.</strong> ‘백업 가져오기’를 마치면 지금 옷장이 파일 속 옷장으로 바뀌어요. 기기의 자동 백업에 최신 작품이 모두 들어간다고 보장할 수 없어요.</p>
+      <ol>
+        <li><strong>예전 기기에서</strong> 보호자 메뉴의 ‘백업 내보내기’를 누르세요. 이름이 <bdi>.dollbackup</bdi>으로 끝나는 파일을 가족만 열 수 있는 곳에 보관하세요.</li>
+        <li><strong>새 기기에도 작품이 있다면</strong> 그 옷장도 다른 이름으로 저장하세요. ‘지금 옷장 백업’을 눌러도 돼요. 하려던 가져오기나 지우기는 취소돼요.</li>
+        <li><strong>새 기기에서</strong> ‘백업 가져오기’를 누르고 예전 기기의 파일을 고르세요. 작품 수를 비교하고 작은 그림이 보이면 함께 확인하세요. 찾던 옷장이 아니면 ‘취소’를 누르세요.</li>
+      </ol>
+    </div>
+    <figure>
+      <img src="keep.png" alt="" width="392" height="412" loading="lazy" decoding="async">
+      <figcaption>‘파일에 든 것’ 옆의 작은 사진은 가져오려는 옷장의 모습이에요. 이 예에서는 지금 옷장의 사진 한 장을 잃게 돼요. 남기려면 ‘지금 옷장 백업’을 먼저 누르세요. 그 단추가 없으면 취소한 뒤 ‘백업 내보내기’를 쓰세요.</figcaption>
+    </figure>
+    <p class="more note"><strong>옮긴 뒤에도</strong> 아이와 함께 옷과 사진, 그림책을 열어 보세요. 확인하기 전까지 예전 기기와 파일은 그대로 두세요. 미리보기가 없는 사진은 앨범에서 크게 열면 원본을 볼 수 있어요.</p>
+  </section>
+  <section id="photo" class="how" aria-labelledby="photo-title" tabindex="-1">
+    <div>
+      <h2 id="photo-title">사진 한 장만 남길 때</h2>
+      <p>‘찰칵’은 놀이 속 인형을 찍어요. 앨범에서 사진을 크게 열고 <strong>‘저장’</strong>을 누르면 복사본이 생겨요.</p>
+      <p>Android 10 이상은 사진첩이나 파일 앱의 Pictures 안에서 ‘온별의 옷장’을 찾아보세요. Android 8과 9의 앱에는 이 단추가 없어요. 브라우저에서는 내려받은 파일을 확인하세요.</p>
+    </div>
+    <figure>
+      <img src="photo.png" alt="" width="440" height="109" loading="lazy" decoding="async">
+      <figcaption>사진 한 장에는 옷이나 그림책을 되살리는 데 필요한 정보가 없어요. 작품을 옮기려면 옷장 백업 파일을 쓰세요.</figcaption>
+    </figure>
+  </section>
+  <section id="questions" class="answers" aria-labelledby="questions-title" tabindex="-1">
+    <h2 id="questions-title">자주 묻는 질문</h2>
+    <details>
+      <summary>‘다시 받기’로 옷장을 옮길 수 있나요?</summary>
+      <div class="answer">
+        <p>‘다시 받기’는 인터넷 없이 놀 때 필요한 앱 파일을 받아요. 작품을 옮길 때는 보호자 메뉴에서 ‘백업 내보내기’와 ‘백업 가져오기’를 써 주세요.</p>
+        <p>처음 열거나 새 버전이 나올 때 놀이 파일을 자동으로 받을 수 있어요. 데이터 사용량이 걱정되면 먼저 와이파이에 연결하세요. ‘받을 파일’은 압축을 풀었을 때의 크기예요. 이미 받은 파일과 압축 방식에 따라 실제 사용량은 달라져요.</p>
+        <p>인터넷에 연결하고 첫 화면에서 잠시 기다리세요. 보호자 메뉴에서 ‘오프라인 준비’를 찾으면 파일을 다 받았는지 확인할 수 있어요. 기기와 앱 버전에 따라 이 메뉴가 없을 수 있어요.</p>
+        <a tabindex="0" href="#move">옷장을 옮기는 순서</a>
+      </div>
+    </details>
+    <details>
+      <summary>사진을 지우면 어디에서 사라지나요?</summary>
+      <div class="answer">
+        <p>앨범에서 사진을 지우면 그 사진을 쓴 그림책에도 빈자리가 생길 수 있어요. 실수로 지웠다면 다른 일부터 하지 말고 앨범에서 바로 ‘되돌리기’를 찾아보세요.</p>
+        <p>밖에 저장한 복사본은 남을 수 있어요. 기기의 사진 앱과 그 앱의 백업 설정을 확인해 주세요.</p>
+      </div>
+    </details>
+    <details>
+      <summary>‘다시 입기’에서 무늬가 달라졌어요</summary>
+      <div class="answer">
+        <p>옷을 고치면 사진은 그때 모습으로 남아도 ‘다시 입기’로는 고친 옷을 입을 수 있어요. 처음 무늬도 남기고 싶으면 고치기 전에 ‘한 벌 더’로 복사하고 새로 만든 옷을 고쳐 주세요.</p>
+        <p>방금 고쳤다면 ‘한 벌 더’를 누른 뒤 ‘둘 다’가 보이는지 살펴보세요. 새로 만든 옷에 고치기 전 무늬를 입힐 수 있어요. 사진만으로는 사라진 무늬를 복구할 수 없어요.</p>
+      </div>
+    </details>
+    <details>
+      <summary>놀이를 끝까지 해야 옷이 남나요?</summary>
+      <div class="answer">
+        <p>‘짝’, ‘그림자’, ‘옷 노래’ 도중 ‘처음’을 눌러 나와도 옷장에 넣은 옷과 입고 있던 옷은 남아요. 놀이 안에서 ‘뒤로’를 눌러 옷을 고르는 화면으로 돌아갔다가 같은 놀이를 고르면 새 판이 시작돼요.</p>
+      </div>
+    </details>
+    <details>
+      <summary>광고가 언제 나오나요?</summary>
+      <div class="answer">
+        <p>Android 앱에서 작업실이나 앨범을 나와 첫 화면으로 돌아올 때 가끔 전면 광고가 나올 수 있어요. 광고를 누르면 인터넷이나 다른 앱이 열릴 수 있어요.</p>
+        <p>불편한 광고를 보셨다면 다시 누르지 마세요. 어느 화면 다음에 언제쯤 보셨는지만 알려 주세요.</p>
+        <a tabindex="0" href="#contact">문의하는 법</a>
+      </div>
+    </details>
+    <details>
+      <summary>결제했는데 광고가 나와요</summary>
+      <div class="answer">
+        <p>다시 결제하기 전에 Google Play에서 처음 사용한 계정의 주문 내역과 승인 상태를 확인하세요. 앱의 보호자 메뉴에 ‘구매 복원’이 보이면 눌러 주세요. 이 기능으로 광고 제거를 다시 적용할 수 있어요. 옷장은 백업 파일로 옮겨요.</p>
+        <p>결제 확인이 길어지면 ‘처음으로’를 눌러 놀이로 돌아갈 수 있어요. 돌아가도 결제는 취소되지 않아요. ‘승인 대기’라면 승인이 끝날 때까지 기다려 주세요.</p>
+        <p>‘지난 가격’이 보이면 지금은 새로 살 수 없어요. 광고 제거를 샀던 계정에서 ‘구매 복원’을 시도하고, 문제가 계속되면 문의해 주세요. 앱 안에서 산 상품은 가족 콘텐츠 라이브러리로 공유할 수 없어요.</p>
+        <div class="links">
+          <a tabindex="0" href="https://support.google.com/googleplay/answer/2850369?hl=ko">주문 내역 확인</a>
+          <a tabindex="0" href="https://support.google.com/googleplay/answer/1050566?hl=ko">구매 문제 해결</a>
+          <a tabindex="0" href="https://support.google.com/googleplay/answer/7007852?hl=ko">가족 공유 안내</a>
+          <a tabindex="0" href="https://support.google.com/googleplay/answer/15574897?hl=ko">환불 요청</a>
+          <a tabindex="0" href="https://support.google.com/googleplay/answer/2851610?hl=ko">모르는 청구 신고</a>
+        </div>
+      </div>
+    </details>
+  </section>
+  <section id="contact" aria-labelledby="contact-title" tabindex="-1">
+    <h2 id="contact-title">달빛공작소 문의</h2>
+    <p>보호자께서 <strong>앱과 브라우저 중 어느 쪽에서 놀았는지, 직전에 무엇을 눌렀는지, 화면에 어떤 말이 떴는지</strong> 적어 주세요.</p>
+    <p>아이의 이름과 사진, 그림, 음성, 백업 파일은 보내지 마세요. 비밀번호나 카드 정보도 적지 마세요.</p>
+    <a tabindex="0" class="mail" href="mailto:support@simlworks.com">support@simlworks.com</a>
+  </section>
+</main>
+<footer>
+  <a tabindex="0" href="https://play.google.com/store/apps/details?id=com.moonlightworkshop.onbyul&amp;hl=ko&amp;gl=KR">Google Play에서 온별의 옷장 보기</a>
+  <a tabindex="0" href="privacy.html">개인정보처리방침</a>
+  <span>방침 시행일 2027년 1월 15일</span>
+  <a tabindex="0" class="back" href="#top">처음으로</a>
+</footer>
+</body>
+</html>
